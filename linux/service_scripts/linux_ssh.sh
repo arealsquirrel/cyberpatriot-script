@@ -10,6 +10,8 @@ replace_command() {
 }
 
 # apt-get install openssh-server -y -qq
+apt install ssh -y -qq
+systemctl enable ssh
 
 echo "----------------- SECURING SSH -----------------"
 cp /etc/ssh/sshd_config /etc/ssh/sshd_config.bak
@@ -42,7 +44,10 @@ replace_command "LoginGraceTime" "LoginGraceTime 30" /etc/ssh/sshd_config
 replace_command "MaxSessions" "MaxSessions 2" /etc/ssh/sshd_config
 replace_command "MaxStartups" "MaxStartups 10:30:60" /etc/ssh/sshd_config
 
-# replace_command "AllowUsers" "AllowUsers sshusers" sshd_config
+chown root:root "$CONF"
+chmod 600 "$CONF"
+chmod 600 /etc/ssh/ssh_host_*_key 2>/dev/null
+chmod 644 /etc/ssh/ssh_host_*_key.pub 2>/dev/null
 
 ssh-keygen -t rsa
 

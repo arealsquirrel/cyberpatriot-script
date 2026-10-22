@@ -71,15 +71,39 @@ if __name__ == "__main__":
         subprocess.run(["bash", "linux/service_scripts/linux_vsftpd.sh"]) 
     else: subprocess.run(["apt", "purge", "vsftpd"])
 
-    if "ssh" in critical_services: 
+    if "ssh" in critical_services or "sshd" in critical_services:
         subprocess.run(["bash", "linux/service_scripts/linux_ssh.sh"])
     else: subprocess.run(["apt", "purge", "openssh-server"])
 
-    if "cups" in critical_services: subprocess.run(["bash", "linux/service_scripts/linux_cups.sh"])
-    if "dns" in critical_services: subprocess.run(["bash", "linux/service_scripts/linux_dns.sh"])
-    if "apache" in critical_services: subprocess.run(["bash", "linux/service_scripts/linux_apache.sh"])
-    if "http" in critical_services: subprocess.run(["bash", "linux/service_scripts/linux_http.sh"])
-    if "mysql" in critical_services: subprocess.run(["bash", "linux/service_scripts/linux_mysql.sh"])
-    if "samba" in critical_services: subprocess.run(["bash", "linux/service_scripts/linux_samba.sh"])
-    if "smtp" in critical_services: subprocess.run(["bash", "linux/service_scripts/linux_smtp.sh"])
-    if "telnet" in critical_services: subprocess.run(["bash", "linux/service_scripts/linux_telnet.sh"])
+    if "cups" in critical_services: 
+        subprocess.run(["bash", "linux/service_scripts/linux_cups.sh"])
+    else: subprocess.run(["apt", "purge", "cups"])
+
+    if "dns" in critical_services: 
+        subprocess.run(["bash", "linux/service_scripts/linux_dns.sh"])
+    else: subprocess.run(["apt", "purge", "bind9"])
+
+    if "apache" in critical_services: 
+        subprocess.run(["bash", "linux/service_scripts/linux_apache.sh"])
+    else: subprocess.run(["apt", "purge", "apache2"])
+
+    if "http" in critical_services: 
+        subprocess.run(["bash", "linux/service_scripts/linux_http.sh"])
+    else: subprocess.run(["apt", "purge", "apache2"])
+
+    if "mysql" in critical_services: 
+        subprocess.run(["bash", "linux/service_scripts/linux_mysql.sh"])
+    else: subprocess.run(["apt", "purge", "mysql-server"])
+
+    if "samba" in critical_services: 
+        subprocess.run(["bash", "linux/service_scripts/linux_samba.sh"])
+    else: subprocess.run(["apt", "purge", "samba"])
+
+    if "smtp" in critical_services: 
+        subprocess.run(["bash", "linux/service_scripts/linux_smtp.sh"])
+    else: subprocess.run(["apt", "purge", "postfix"])
+
+    if "telnet" in critical_services: 
+        subprocess.run(["bash", "linux/service_scripts/linux_telnet.sh"])
+    else: subprocess.run(["apt", "purge", "telnetd"])
+
