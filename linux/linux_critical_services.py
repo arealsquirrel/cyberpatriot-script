@@ -67,43 +67,52 @@ if __name__ == "__main__":
                 print(" ------------- PURGING SERVICE: " + service)
                 subprocess.run(['systemctl', 'disable', '--now', service])
 
-    if "vsftpd" in critical_services:
+    if "vsftpd" in critical_services and input('delete vsftpd? (y/n): ').lower() == 'y':
         subprocess.run(["bash", "linux/service_scripts/linux_vsftpd.sh"]) 
     else: subprocess.run(["apt", "purge", "vsftpd"])
 
     if "ssh" in critical_services or "sshd" in critical_services:
         subprocess.run(["bash", "linux/service_scripts/linux_ssh.sh"])
-    else: subprocess.run(["apt", "purge", "openssh-server"])
+    elif input("delete openssh-server? (y/n): ").lower() == 'y':
+        subprocess.run(["apt", "purge", "openssh-server"])
 
     if "cups" in critical_services: 
         subprocess.run(["bash", "linux/service_scripts/linux_cups.sh"])
-    else: subprocess.run(["apt", "purge", "cups"])
+    elif input("delete cups? (y/n): ").lower() == 'y': 
+        subprocess.run(["apt", "purge", "cups"])
 
     if "dns" in critical_services: 
         subprocess.run(["bash", "linux/service_scripts/linux_dns.sh"])
-    else: subprocess.run(["apt", "purge", "bind9"])
+    elif input("delete dns? (y/n): ").lower() == 'y':
+        subprocess.run(["apt", "purge", "bind9"])
 
     if "apache" in critical_services: 
         subprocess.run(["bash", "linux/service_scripts/linux_apache.sh"])
-    else: subprocess.run(["apt", "purge", "apache2"])
+    elif input("delete apache? (y/n): ").lower() == 'y':
+        subprocess.run(["apt", "purge", "apache2"])
 
     if "http" in critical_services: 
         subprocess.run(["bash", "linux/service_scripts/linux_http.sh"])
-    else: subprocess.run(["apt", "purge", "apache2"])
+    elif input("delete http? (y/n): ").lower() == 'y':
+        subprocess.run(["apt", "purge", "apache2"])
 
     if "mysql" in critical_services: 
         subprocess.run(["bash", "linux/service_scripts/linux_mysql.sh"])
-    else: subprocess.run(["apt", "purge", "mysql-server"])
+    elif input("delete mysql? (y/n): ").lower() == 'y':
+        subprocess.run(["apt", "purge", "mysql-server"])
 
     if "samba" in critical_services: 
         subprocess.run(["bash", "linux/service_scripts/linux_samba.sh"])
-    else: subprocess.run(["apt", "purge", "samba"])
+    elif input("delete samba? (y/n): ").lower() == 'y':
+        subprocess.run(["apt", "purge", "samba"])
 
     if "smtp" in critical_services: 
         subprocess.run(["bash", "linux/service_scripts/linux_smtp.sh"])
-    else: subprocess.run(["apt", "purge", "postfix"])
+    elif input("delete smtp? (y/n): ").lower() == 'y':
+        subprocess.run(["apt", "purge", "postfix"])
 
     if "telnet" in critical_services: 
         subprocess.run(["bash", "linux/service_scripts/linux_telnet.sh"])
-    else: subprocess.run(["apt", "purge", "telnetd"])
+    elif input("delete telnet? (y/n): ").lower() == 'y':
+        subprocess.run(["apt", "purge", "telnetd"])
 
