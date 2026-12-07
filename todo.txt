@@ -1,4 +1,3 @@
-set remember in pam
 look for weird permissions
 start sys logging
 check for weird kernel settings

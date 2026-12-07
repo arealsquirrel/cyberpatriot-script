@@ -389,7 +389,6 @@ if [[ -f /etc/pam.d/su ]]; then
 fi
 
 echo "[5.2] Configuring PAM packages and arguments..."
-apt-get install -y libpam-runtime libpam-modules libpam-pwquality
 
 # 5.2.3.1 Configure /etc/security/faillock.conf
 if [[ -f /etc/security/faillock.conf ]]; then
