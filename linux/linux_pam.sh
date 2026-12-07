@@ -29,9 +29,6 @@ sed -i 's/nullok//g' /etc/pam.d/common-auth
 sed -i 's/# minlen = 8/minlen = 12/' /etc/security/pwquality.conf
 sed -i 's/# maxrepeat = 3/maxrepeat = 3/' /etc/security/pwquality.conf
 
-
-# set good login diffs
-
 echo "------------ CONFIGURING LOGIN DEFS (/etc/login.defs) ------------"
 replace_command "PASS_MIN_DAYS" "PASS_MIN_DAYS 7" /etc/login.defs
 replace_command "PASS_MAX_DAYS" "PASS_MAX_DAYS 90" /etc/login.defs
