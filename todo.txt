@@ -1,0 +1,8 @@
+set remember in pam
+look for weird permissions
+start sys logging
+check for weird kernel settings
+set password encryption method
+start ufw application specific configs
+autologin timeout
+/etc/security/limits.conf

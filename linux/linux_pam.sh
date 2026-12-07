@@ -20,14 +20,12 @@ cp backups/pwquality.conf /etc/security/pwquality.conf
 
 echo "------------ UPDATING PAM ------------"
 
-replace_command "pam_unix.so" "password   [success=1 default=ignore]    pam_unix.so obscure use_authtok try_first_pass yescrypt remember=5 minlen=12" /etc/pam.d/common-password
-replace_command "pam_pwquality.so" "password  requisite   pam_pwquality.so retry=3 minlen=12 ucredit=-1 lcredit=-1 dcredit=-1 ocredit=-1 difok=3 reject_username enforce_for_root" /etc/pam.d/common-password
+replace_command "pam_unix.so" "password   [success=1 default=ignore]    pam_unix.so obscure use_authtok try_first_pass yescrypt remember=12 minlen=12" /etc/pam.d/common-password
+replace_command "pam_pwquality.so" "password  requisite   pam_pwquality.so retry=3 minlen=12 ucredit=-1 lcredit=-1 dcredit=-1 ocredit=-1 difok=3 reject_username enforce_for_root" /etc/pam.d/common-password"
 
 # nullok is never ok
 sed -i 's/nullok//g' /etc/pam.d/common-auth
 
-# sed -i 's/\(pam_unix\.so.*\)$/\1 remember=5 minlen=12/' /etc/pam.d/common-password
-# sed -i 's/\(pam_cracklib\.so.*\)$/\1 ucredit=-1 lcredit=-1 dcredit=-1 ocredit=-1/' /etc/pam.d/common-password
 sed -i 's/# minlen = 8/minlen = 12/' /etc/security/pwquality.conf
 sed -i 's/# maxrepeat = 3/maxrepeat = 3/' /etc/security/pwquality.conf
 

@@ -210,6 +210,7 @@ def authorized_admins_users(context):
         subprocess.run(["gpasswd", "-d", user, "adm"])
         subprocess.run(["gpasswd", "-d", user, "lpadmin"])
         subprocess.run(["gpasswd", "-d", user, "sambashare"])
+        subprocess.run(["usermod", "-s", "/usr/bin/nologin", user])
         subprocess.run(["chage", "-M", "90", user])
 
     for user in accounts.admins:
@@ -240,13 +241,17 @@ def authorized_admins_users(context):
 if __name__ == '__main__':
     print("------------ SEARCHING FOR AUTHERIZED ADMINS AND USERS ------------")
     url = input("gimme the read me url: ") #https://www.uscyberpatriot.org/competition/scenario/390849r4g8oab/"
-    response = requests.get(url)
-    if response.status_code != 200:
-        print("[x] invalid url!")
-        exit(1)
-    print("[!] url returned 200 (very good)")
+    
+    with open(url, "r", encoding="utf-8") as fp:
+        soup = BeautifulSoup(fp, "html.parser")
+
+    #response = requests.get(url)
+    #if response.status_code != 200:
+    #    print("[x] invalid url!")
+    #    exit(1)
+    # print("[!] url returned 200 (very good)")
     soup = BeautifulSoup(response.text, "html.parser")
-    response = requests.get(url)
+    # response = requests.get(url)
     log_file = open("log.txt", "w")
     context = [soup, log_file]
     authorized_admins_users(context)

@@ -70,7 +70,13 @@ read -p "Running authorized admins check [Enter to continue]"
 python3 linux/authorized_admins_users.py
 
 read -p "Run the CIS script [Enter to continue]"
-./linux/cis/cis_script.sh
+# ./linux/cis/cis_script.sh
+
+read -p "Installing webmin [Enter to continue]"
+curl -o webmin-setup-repo.sh https://raw.githubusercontent.com/webmin/webmin/master/webmin-setup-repo.sh
+sudo sh webmin-setup-repo.sh
+sudo apt-get install webmin --install-recommends
+firefox https://localhost:10000 &
 
 read -p "Running final malware checks [Enter to continue]"
 
