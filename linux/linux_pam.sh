@@ -21,7 +21,7 @@ cp backups/pwquality.conf /etc/security/pwquality.conf
 echo "------------ UPDATING PAM ------------"
 
 replace_command "pam_unix.so" "password   [success=1 default=ignore]    pam_unix.so obscure use_authtok try_first_pass yescrypt remember=12 minlen=12" /etc/pam.d/common-password
-replace_command "pam_pwquality.so" "password  requisite   pam_pwquality.so retry=3 minlen=12 ucredit=-1 lcredit=-1 dcredit=-1 ocredit=-1 difok=3 reject_username enforce_for_root" /etc/pam.d/common-password"
+replace_command "pam_pwquality.so" "password  requisite   pam_pwquality.so retry=3 minlen=12 ucredit=-1 lcredit=-1 dcredit=-1 ocredit=-1 difok=3 reject_username enforce_for_root" /etc/pam.d/common-password
 
 # nullok is never ok
 sed -i 's/nullok//g' /etc/pam.d/common-auth
@@ -35,7 +35,6 @@ replace_command "PASS_MAX_DAYS" "PASS_MAX_DAYS 90" /etc/login.defs
 replace_command "PASS_WARN_AGE" "PASS_WARN_AGE 14" /etc/login.defs
 replace_command "FAILLOG_ENAB" "FAILLOG_ENAB YES" /etc/login.defs
 replace_command "SYSLOG_SU_ENAB" "SYSLOG_SU_ENAB YES" /etc/login.defs
-replace_command "SYSLOG_SG_ENAB" "SYSLOG_SG_ENAB YES" /etc/login.defs
 
 cp linux/templates/faillock /usr/share/pam-configs/faillock
 cp linux/templates/faillock_reset /usr/share/pam-configs/faillock_reset
