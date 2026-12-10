@@ -60,8 +60,8 @@ read -p "Configuring PAM [Enter to continue]"
 read -p "Looking through apt to purge bad packages [Enter to continue]"
 python3 linux/linux_apt_purge.py
 
-read -p "Looking at critical services [Enter to continue]"
-python3 linux/linux_critical_services.py
+# read -p "Looking at critical services [Enter to continue]"
+# python3 linux/linux_critical_services.py
 
 read -p "Deleting suspicious files [Enter to continue]"
 python3 linux/linux_delete_suspicious.py
