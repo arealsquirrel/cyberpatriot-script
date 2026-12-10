@@ -242,14 +242,14 @@ if __name__ == '__main__':
     print("------------ SEARCHING FOR AUTHERIZED ADMINS AND USERS ------------")
     url = input("gimme the read me url: ") #https://www.uscyberpatriot.org/competition/scenario/390849r4g8oab/"
     
-    with open(url, "r", encoding="utf-8") as fp:
-        soup = BeautifulSoup(fp, "html.parser")
+    #with open(url, "r", encoding="utf-8") as fp:
+    #    soup = BeautifulSoup(fp, "html.parser")
 
-    #response = requests.get(url)
-    #if response.status_code != 200:
-    #    print("[x] invalid url!")
-    #    exit(1)
-    # print("[!] url returned 200 (very good)")
+    response = requests.get(url)
+    if response.status_code != 200:
+        print("[x] invalid url!")
+        exit(1)
+    print("[!] url returned 200 (very good)")
     soup = BeautifulSoup(response.text, "html.parser")
     # response = requests.get(url)
     log_file = open("log.txt", "w")
